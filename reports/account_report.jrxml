@@ -1,0 +1,130 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Blank_A4" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="641224e8-49b9-4a9c-9b7d-d751ec2ba5c6">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<query language="sql"><![CDATA[SELECT * FROM  bank_account;
+;
+;
+]]></query>
+	<field name="account_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="account_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="account_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bank_account"/>
+	</field>
+	<field name="account_no" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="account_no"/>
+		<property name="com.jaspersoft.studio.field.label" value="account_no"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bank_account"/>
+	</field>
+	<field name="customer_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="customer_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="customer_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bank_account"/>
+	</field>
+	<field name="branch_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="branch_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="branch_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bank_account"/>
+	</field>
+	<field name="account_type" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="account_type"/>
+		<property name="com.jaspersoft.studio.field.label" value="account_type"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bank_account"/>
+	</field>
+	<field name="balance" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="balance"/>
+		<property name="com.jaspersoft.studio.field.label" value="balance"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bank_account"/>
+	</field>
+	<field name="interest_rate" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="interest_rate"/>
+		<property name="com.jaspersoft.studio.field.label" value="interest_rate"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bank_account"/>
+	</field>
+	<field name="overdraft_limit" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="overdraft_limit"/>
+		<property name="com.jaspersoft.studio.field.label" value="overdraft_limit"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bank_account"/>
+	</field>
+	<field name="status" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="status"/>
+		<property name="com.jaspersoft.studio.field.label" value="status"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bank_account"/>
+	</field>
+	<field name="opened_date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="opened_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="opened_date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bank_account"/>
+	</field>
+	<field name="Field_1" class="java.lang.String"/>
+	<background splitType="Stretch"/>
+	<title height="66" splitType="Stretch">
+		<element kind="staticText" uuid="53f3ac4b-30e3-4db6-98c8-6f4411b2465a" x="230" y="10" width="140" height="30" fontName="Stencil" fontSize="19.0">
+			<text><![CDATA[SwiftBank]]></text>
+		</element>
+	</title>
+	<pageHeader height="48" splitType="Stretch">
+		<element kind="staticText" uuid="951917fe-7a09-4cb2-b42b-b735e644d37d" x="210" y="18" width="160" height="30" fontName="Serif" fontSize="13.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[Accounts Report]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="61" splitType="Stretch">
+		<element kind="staticText" uuid="dc5b89b7-46d9-4b9e-a8fc-04386f7103a9" x="0" y="9" width="80" height="24">
+			<text><![CDATA[Account No]]></text>
+		</element>
+		<element kind="staticText" uuid="32b8a13f-2d1b-4570-96b3-c950eb203976" x="100" y="9" width="70" height="25">
+			<text><![CDATA[Customer ID]]></text>
+		</element>
+		<element kind="staticText" uuid="9eb647be-6ab8-46db-b321-4b6784ba163e" x="180" y="9" width="90" height="24">
+			<text><![CDATA[Account Type]]></text>
+		</element>
+		<element kind="staticText" uuid="f2c5d209-3d25-4e55-8f80-4e89b229f387" x="280" y="8" width="80" height="27">
+			<text><![CDATA[Balance]]></text>
+		</element>
+		<element kind="staticText" uuid="c41a11a2-4f26-4fdf-a615-5abf39d534e9" x="370" y="9" width="60" height="25">
+			<text><![CDATA[Status]]></text>
+		</element>
+		<element kind="staticText" uuid="b0a0c075-7d4b-46d0-a77e-62d098feeab9" x="445" y="9" width="100" height="25">
+			<text><![CDATA[Opened Date]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="131" splitType="Stretch">
+			<element kind="textField" uuid="500569b5-7d78-4562-843d-292054c8c2c1" x="0" y="10" width="80" height="30">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="19bde390-5147-4995-a52c-17c6d55f9bfa"/>
+				<expression><![CDATA[$F{account_no}]]></expression>
+			</element>
+			<element kind="textField" uuid="a2b8247c-efd6-4e18-96d5-b9b3e233bd02" x="100" y="10" width="70" height="30">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="30db109d-1afd-4970-a3af-0d1018931679"/>
+				<expression><![CDATA[$F{customer_id}]]></expression>
+			</element>
+			<element kind="textField" uuid="d101c326-661b-4eff-b13b-482b6db81a15" x="280" y="10" width="80" height="30">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bf8876e9-d20a-4069-a150-0d4d3af30e32"/>
+				<expression><![CDATA[$F{Balance}]]></expression>
+			</element>
+			<element kind="textField" uuid="8fca5c87-a814-4b87-b00f-4fcb79707d91" x="180" y="10" width="90" height="30">
+				<expression><![CDATA[$F{account_type
+	
+}]]></expression>
+			</element>
+			<element kind="textField" uuid="9e527a9e-675e-472b-833d-888b58867948" x="370" y="10" width="60" height="30">
+				<expression><![CDATA[$F{Status}]]></expression>
+			</element>
+			<element kind="textField" uuid="bff20e87-dcc8-425f-ae18-bc0884d5549e" x="445" y="10" width="100" height="30">
+				<expression><![CDATA[$F{Open_Date}
+]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="54" splitType="Stretch">
+		<element kind="textField" uuid="611533d0-8d6a-4bd0-a1c4-ea3daa3e3341" x="170" y="10" width="161" height="30">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="28ce1a5b-586d-46a4-b321-c4b219e994bf" x="380" y="10" width="100" height="30">
+			<expression><![CDATA[new java.util.Date()
+]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>

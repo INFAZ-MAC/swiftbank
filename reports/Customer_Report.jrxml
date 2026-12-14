@@ -1,0 +1,152 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Customer_Report" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="30" uuid="641224e8-49b9-4a9c-9b7d-d751ec2ba5c6">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<style name="HeaderCell" mode="Opaque" forecolor="#FFFFFF" backcolor="#1F3A5F" hTextAlign="Left" vTextAlign="Middle" fontName="SansSerif" fontSize="10.0" bold="true">
+		<box leftPadding="6" rightPadding="6"/>
+	</style>
+	<style name="RowCell" mode="Transparent" forecolor="#2B2B2B" hTextAlign="Left" vTextAlign="Middle" fontName="SansSerif" fontSize="9.0">
+		<box leftPadding="6" rightPadding="6"/>
+		<conditionalStyle mode="Opaque" backcolor="#F1F5FA">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<query language="sql"><![CDATA[SELECT * FROM  customer;
+]]></query>
+	<field name="customer_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="customer_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="customer_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customer"/>
+	</field>
+	<field name="full_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="full_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="full_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customer"/>
+	</field>
+	<field name="nic" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nic"/>
+		<property name="com.jaspersoft.studio.field.label" value="nic"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customer"/>
+	</field>
+	<field name="dob" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="dob"/>
+		<property name="com.jaspersoft.studio.field.label" value="dob"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customer"/>
+	</field>
+	<field name="phone" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="phone"/>
+		<property name="com.jaspersoft.studio.field.label" value="phone"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customer"/>
+	</field>
+	<field name="email" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="email"/>
+		<property name="com.jaspersoft.studio.field.label" value="email"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customer"/>
+	</field>
+	<field name="address" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="address"/>
+		<property name="com.jaspersoft.studio.field.label" value="address"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customer"/>
+	</field>
+	<field name="created_at" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="created_at"/>
+		<property name="com.jaspersoft.studio.field.label" value="created_at"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customer"/>
+	</field>
+	<variable name="TotalCustomers" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{customer_id}]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="85" splitType="Stretch">
+		<element kind="rectangle" uuid="a1557f69-037c-49a7-a151-3b851ce85a27" x="0" y="0" width="555" height="62" backcolor="#1F3A5F">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="rectangle" uuid="65d578c0-a206-4dc5-af79-d3f1e27c6681" x="0" y="62" width="555" height="4" backcolor="#E8B04B">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="a3b9ce8f-1ec4-4b4f-a4ae-d2ac4b3a7f73" x="16" y="8" width="320" height="30" forecolor="#FFFFFF" fontName="SansSerif" fontSize="22.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[SwiftBank]]></text>
+		</element>
+		<element kind="staticText" uuid="b73a5019-303a-4613-8bbb-c241ae1acbc4" x="16" y="36" width="320" height="18" forecolor="#C9D6E8" fontName="SansSerif" fontSize="11.0" vTextAlign="Middle">
+			<text><![CDATA[Customer Report]]></text>
+		</element>
+		<element kind="textField" uuid="8e39b388-a123-4e6c-98c7-b59119c0366a" x="340" y="12" width="200" height="16" forecolor="#C9D6E8" fontName="SansSerif" fontSize="9.0" pattern="dd MMM yyyy" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="82094c40-a25b-4feb-abf0-422dde6a4a70" x="340" y="30" width="200" height="16" forecolor="#C9D6E8" fontName="SansSerif" fontSize="9.0" pattern="hh:mm a" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</title>
+	<columnHeader height="30" splitType="Stretch">
+		<element kind="staticText" uuid="492db8a7-edcb-4acb-b5e1-d27590a11cd3" x="0" y="2" width="60" height="26" style="HeaderCell">
+			<text><![CDATA[ID]]></text>
+		</element>
+		<element kind="staticText" uuid="f5865843-d8aa-417c-bf60-2cd3081cb92c" x="60" y="2" width="145" height="26" style="HeaderCell">
+			<text><![CDATA[Full Name]]></text>
+		</element>
+		<element kind="staticText" uuid="cc8c9a02-0ceb-4209-9ce1-d53bfafaa207" x="205" y="2" width="105" height="26" style="HeaderCell">
+			<text><![CDATA[NIC]]></text>
+		</element>
+		<element kind="staticText" uuid="66dcabe6-c5b8-4860-8c44-b35b3397740b" x="310" y="2" width="100" height="26" style="HeaderCell">
+			<text><![CDATA[Phone]]></text>
+		</element>
+		<element kind="staticText" uuid="543d5465-3d67-4da2-abee-95e7f110d813" x="410" y="2" width="145" height="26" style="HeaderCell">
+			<text><![CDATA[Email]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<element kind="textField" uuid="51e44e71-ecd2-413a-ac88-5bc963e4da39" x="0" y="0" width="60" height="24" style="RowCell">
+				<expression><![CDATA[$F{customer_id}]]></expression>
+			</element>
+			<element kind="textField" uuid="342a4570-94cc-471f-bdc2-754c72464389" x="60" y="0" width="145" height="24" textAdjust="ScaleFont" style="RowCell">
+				<expression><![CDATA[$F{full_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="fa422d7c-ac51-4540-802c-95807a7d38c1" x="205" y="0" width="105" height="24" style="RowCell">
+				<expression><![CDATA[$F{nic}]]></expression>
+			</element>
+			<element kind="textField" uuid="dad76738-d221-4a93-aa10-932e9b0af2ec" x="310" y="0" width="100" height="24" style="RowCell">
+				<expression><![CDATA[$F{phone}]]></expression>
+			</element>
+			<element kind="textField" uuid="7993de45-fcdc-4214-8591-d7b267e5bf8a" x="410" y="0" width="145" height="24" textAdjust="ScaleFont" style="RowCell">
+				<expression><![CDATA[$F{email}]]></expression>
+			</element>
+			<element kind="line" uuid="df39f5b5-aa7d-44f7-8a22-7c2667d301de" x="0" y="23" width="555" height="1" forecolor="#DDE3EA">
+				<pen lineWidth="0.5" lineColor="#DDE3EA"/>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="30" splitType="Stretch">
+		<element kind="line" uuid="bdf27e53-e572-4d15-8e2e-0bb48bcab3ec" x="0" y="2" width="555" height="1" forecolor="#1F3A5F">
+			<pen lineWidth="1.0" lineColor="#1F3A5F"/>
+		</element>
+		<element kind="staticText" uuid="eecc4041-68a6-4417-b93b-c901470f05c7" x="0" y="6" width="300" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" vTextAlign="Middle">
+			<text><![CDATA[SwiftBank – Customer Report (Confidential)]]></text>
+		</element>
+		<element kind="textField" uuid="a17f95ee-28b3-4af0-80b0-c90276f4ff7c" x="395" y="6" width="120" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER} + " of"]]></expression>
+		</element>
+		<element kind="textField" uuid="74a310e5-5ea1-407d-9b41-1a9f764d3317" x="517" y="6" width="38" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" evaluationTime="Report" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="45" splitType="Stretch">
+		<element kind="rectangle" uuid="535058e8-e341-41bb-ac24-4ca01a9a18e2" x="0" y="12" width="555" height="28" backcolor="#F1F5FA">
+			<pen lineWidth="0.5" lineColor="#1F3A5F"/>
+		</element>
+		<element kind="staticText" uuid="870f311f-9ca8-4336-9051-894c1091a033" x="0" y="12" width="400" height="28" forecolor="#1F3A5F" fontName="SansSerif" fontSize="11.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<box rightPadding="10"/>
+			<text><![CDATA[Total Customers:]]></text>
+		</element>
+		<element kind="textField" uuid="d13ad7e4-559a-46d9-9274-704b764737cb" x="400" y="12" width="155" height="28" forecolor="#1F3A5F" fontName="SansSerif" fontSize="11.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box leftPadding="6"/>
+			<expression><![CDATA[$V{TotalCustomers}]]></expression>
+		</element>
+	</summary>
+	<noData height="40">
+		<element kind="staticText" uuid="17f7bea4-5ac4-43c3-bea2-2e3f57521b66" x="0" y="10" width="555" height="24" forecolor="#6B7280" fontName="SansSerif" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[No customers found.]]></text>
+		</element>
+	</noData>
+</jasperReport>
+

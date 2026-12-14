@@ -1,0 +1,159 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Loan_Report" language="java" pageWidth="842" pageHeight="595" whenNoDataType="NoDataSection" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="30" uuid="f94e6fe1-3bba-4887-95a1-228e1e1aba8b">
+	<style name="HeaderCell" mode="Opaque" forecolor="#FFFFFF" backcolor="#1F3A5F" hTextAlign="Left" vTextAlign="Middle" fontName="SansSerif" fontSize="10.0" bold="true">
+		<box leftPadding="6" rightPadding="6"/>
+	</style>
+	<style name="RowCell" mode="Transparent" forecolor="#2B2B2B" hTextAlign="Left" vTextAlign="Middle" fontName="SansSerif" fontSize="9.0">
+		<box leftPadding="6" rightPadding="6"/>
+		<conditionalStyle mode="Opaque" backcolor="#F1F5FA">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<query language="sql"><![CDATA[SELECT l.loan_id, c.full_name, l.loan_type, l.principal, l.interest_rate, l.term_months, l.total_payable, l.outstanding, l.status, l.applied_date
+FROM loan l
+JOIN customer c ON l.customer_id = c.customer_id
+ORDER BY l.loan_id]]></query>
+	<field name="loan_id" class="java.lang.Integer"/>
+	<field name="full_name" class="java.lang.String"/>
+	<field name="loan_type" class="java.lang.String"/>
+	<field name="principal" class="java.math.BigDecimal"/>
+	<field name="interest_rate" class="java.math.BigDecimal"/>
+	<field name="term_months" class="java.lang.Integer"/>
+	<field name="total_payable" class="java.math.BigDecimal"/>
+	<field name="outstanding" class="java.math.BigDecimal"/>
+	<field name="status" class="java.lang.String"/>
+	<field name="applied_date" class="java.util.Date"/>
+	<variable name="TotalCount" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{loan_id}]]></expression>
+	</variable>
+	<variable name="TotalPrincipal" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{principal}]]></expression>
+	</variable>
+	<variable name="TotalOutstanding" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{outstanding}]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="85" splitType="Stretch">
+		<element kind="rectangle" uuid="a9b93ca1-52a0-4047-ba48-ca130b9d9e67" x="0" y="0" width="802" height="62" backcolor="#1F3A5F">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="rectangle" uuid="bb22b1ce-1b32-4b4d-b834-3b568a481b57" x="0" y="62" width="802" height="4" backcolor="#E8B04B">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="9db8c436-5f34-4a84-b538-7cd72faa9ae6" x="16" y="8" width="320" height="30" forecolor="#FFFFFF" fontName="SansSerif" fontSize="22.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[SwiftBank]]></text>
+		</element>
+		<element kind="staticText" uuid="666dcff6-2c43-4eff-82f7-7f7b9e0831f8" x="16" y="36" width="320" height="18" forecolor="#C9D6E8" fontName="SansSerif" fontSize="11.0" vTextAlign="Middle">
+			<text><![CDATA[Loan Report]]></text>
+		</element>
+		<element kind="textField" uuid="16cace37-2414-4989-8638-29a440c4ba65" x="587" y="12" width="200" height="16" forecolor="#C9D6E8" fontName="SansSerif" fontSize="9.0" pattern="dd MMM yyyy" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="e9fa045b-956b-4d88-ad31-f7e478246048" x="587" y="30" width="200" height="16" forecolor="#C9D6E8" fontName="SansSerif" fontSize="9.0" pattern="hh:mm a" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</title>
+	<columnHeader height="30" splitType="Stretch">
+		<element kind="staticText" uuid="c758ce5c-4d9b-445d-a2aa-ac70f8e73776" x="0" y="2" width="40" height="26" hTextAlign="Left" style="HeaderCell">
+			<text><![CDATA[ID]]></text>
+		</element>
+		<element kind="staticText" uuid="00dc2aae-3e76-4104-912f-5175727fd9c0" x="40" y="2" width="140" height="26" hTextAlign="Left" style="HeaderCell">
+			<text><![CDATA[Customer]]></text>
+		</element>
+		<element kind="staticText" uuid="76fe1989-86b6-4a43-8d45-57f78eed3cc9" x="180" y="2" width="85" height="26" hTextAlign="Left" style="HeaderCell">
+			<text><![CDATA[Type]]></text>
+		</element>
+		<element kind="staticText" uuid="7e41f966-1672-49fa-8601-7d64b19744ad" x="265" y="2" width="90" height="26" hTextAlign="Right" style="HeaderCell">
+			<text><![CDATA[Principal]]></text>
+		</element>
+		<element kind="staticText" uuid="446c587c-9b1e-456f-bd78-54a0506ea492" x="355" y="2" width="50" height="26" hTextAlign="Right" style="HeaderCell">
+			<text><![CDATA[Rate %]]></text>
+		</element>
+		<element kind="staticText" uuid="ae8dc3cb-ae88-4c45-b1c6-a321cd77c599" x="405" y="2" width="50" height="26" hTextAlign="Right" style="HeaderCell">
+			<text><![CDATA[Term (m)]]></text>
+		</element>
+		<element kind="staticText" uuid="f7a00c8c-14a3-45ad-a3f8-c35e0d976c44" x="455" y="2" width="90" height="26" hTextAlign="Right" style="HeaderCell">
+			<text><![CDATA[Total Payable]]></text>
+		</element>
+		<element kind="staticText" uuid="156d711d-ef22-4757-ac96-8608e5416558" x="545" y="2" width="90" height="26" hTextAlign="Right" style="HeaderCell">
+			<text><![CDATA[Outstanding]]></text>
+		</element>
+		<element kind="staticText" uuid="be4dc4ef-e9e7-4c2b-93d6-d9449a92d4f4" x="635" y="2" width="70" height="26" hTextAlign="Left" style="HeaderCell">
+			<text><![CDATA[Status]]></text>
+		</element>
+		<element kind="staticText" uuid="3cc121b9-a8a2-434c-b529-4a1045b00010" x="705" y="2" width="97" height="26" hTextAlign="Left" style="HeaderCell">
+			<text><![CDATA[Applied]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<element kind="textField" uuid="e626285f-77f0-4609-96be-82058d8e768b" x="0" y="0" width="40" height="24" hTextAlign="Left" style="RowCell">
+				<expression><![CDATA[$F{loan_id}]]></expression>
+			</element>
+			<element kind="textField" uuid="51b825f0-274f-4f6c-9ec3-d0cc9cfe5f12" x="40" y="0" width="140" height="24" textAdjust="ScaleFont" hTextAlign="Left" style="RowCell">
+				<expression><![CDATA[$F{full_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="4a8f5986-2e0a-40bb-a902-f769cf53868a" x="180" y="0" width="85" height="24" textAdjust="ScaleFont" hTextAlign="Left" style="RowCell">
+				<expression><![CDATA[$F{loan_type}]]></expression>
+			</element>
+			<element kind="textField" uuid="9c182eaf-50f4-4597-89be-0ce3f8633949" x="265" y="0" width="90" height="24" pattern="#,##0.00" hTextAlign="Right" style="RowCell">
+				<expression><![CDATA[$F{principal}]]></expression>
+			</element>
+			<element kind="textField" uuid="f3ec3d55-4f3d-49ba-929c-faed9839486f" x="355" y="0" width="50" height="24" pattern="0.00" hTextAlign="Right" style="RowCell">
+				<expression><![CDATA[$F{interest_rate}]]></expression>
+			</element>
+			<element kind="textField" uuid="52fb2e7c-6633-4fec-9cf2-b726c0ba7c52" x="405" y="0" width="50" height="24" hTextAlign="Right" style="RowCell">
+				<expression><![CDATA[$F{term_months}]]></expression>
+			</element>
+			<element kind="textField" uuid="f675e85a-c9cc-4ada-83d3-9c7ae8fc9c63" x="455" y="0" width="90" height="24" pattern="#,##0.00" hTextAlign="Right" style="RowCell">
+				<expression><![CDATA[$F{total_payable}]]></expression>
+			</element>
+			<element kind="textField" uuid="0dda7084-400e-4aed-b2fe-9f4c64dcc22f" x="545" y="0" width="90" height="24" pattern="#,##0.00" hTextAlign="Right" style="RowCell">
+				<expression><![CDATA[$F{outstanding}]]></expression>
+			</element>
+			<element kind="textField" uuid="d9976aeb-6712-4694-a7c3-472a9157c11b" x="635" y="0" width="70" height="24" textAdjust="ScaleFont" hTextAlign="Left" style="RowCell">
+				<expression><![CDATA[$F{status}]]></expression>
+			</element>
+			<element kind="textField" uuid="b9e01f53-25cb-4618-b51b-f7cb06c75c17" x="705" y="0" width="97" height="24" pattern="dd MMM yyyy" hTextAlign="Left" style="RowCell">
+				<expression><![CDATA[$F{applied_date}]]></expression>
+			</element>
+			<element kind="line" uuid="89b2a7c5-6eaf-4fe3-bb87-ff80ceb43a22" x="0" y="23" width="802" height="1" forecolor="#DDE3EA">
+				<pen lineWidth="0.5" lineColor="#DDE3EA"/>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="30" splitType="Stretch">
+		<element kind="line" uuid="dfc286be-25fe-49f9-97e3-eae742b17e7c" x="0" y="2" width="802" height="1" forecolor="#1F3A5F">
+			<pen lineWidth="1.0" lineColor="#1F3A5F"/>
+		</element>
+		<element kind="staticText" uuid="10477a3b-b290-4c47-92d4-05ca4f598c9d" x="0" y="6" width="300" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" vTextAlign="Middle">
+			<text><![CDATA[SwiftBank - Loan Report (Confidential)]]></text>
+		</element>
+		<element kind="textField" uuid="0517a358-898d-4d55-a8c8-b7ba27c789c9" x="642" y="6" width="120" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER} + " of"]]></expression>
+		</element>
+		<element kind="textField" uuid="117dcfb9-f5dc-4a8b-aead-bc872f265615" x="764" y="6" width="38" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" evaluationTime="Report" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="45" splitType="Stretch">
+		<element kind="rectangle" uuid="9ab258d0-d62e-41b7-9a07-a1ebda0bf5e1" x="0" y="12" width="802" height="28" backcolor="#F1F5FA">
+			<pen lineWidth="0.5" lineColor="#1F3A5F"/>
+		</element>
+		<element kind="textField" uuid="40e791ae-7191-48c1-83c9-b41c5a3d7719" x="0" y="12" width="267" height="28" forecolor="#1F3A5F" fontName="SansSerif" fontSize="10.0" textAdjust="ScaleFont" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Total Loans: " + $V{TotalCount}]]></expression>
+		</element>
+		<element kind="textField" uuid="c4917112-d9c4-4091-ac90-066b9bfc951c" x="267" y="12" width="267" height="28" forecolor="#1F3A5F" fontName="SansSerif" fontSize="10.0" textAdjust="ScaleFont" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Total Principal: " + new java.text.DecimalFormat("#,##0.00").format($V{TotalPrincipal})]]></expression>
+		</element>
+		<element kind="textField" uuid="f9a751d5-5d84-45d3-8780-c089f5d3b3a8" x="534" y="12" width="267" height="28" forecolor="#1F3A5F" fontName="SansSerif" fontSize="10.0" textAdjust="ScaleFont" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Total Outstanding: " + new java.text.DecimalFormat("#,##0.00").format($V{TotalOutstanding})]]></expression>
+		</element>
+	</summary>
+	<noData height="40">
+		<element kind="staticText" uuid="71d69d7f-96bc-47ad-ac35-57f2c30d5f34" x="0" y="10" width="802" height="24" forecolor="#6B7280" fontName="SansSerif" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[No loans found.]]></text>
+		</element>
+	</noData>
+</jasperReport>
+

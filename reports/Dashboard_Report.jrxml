@@ -1,0 +1,183 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Dashboard_Report" language="java" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="30" uuid="773d0c45-cb0b-431c-be1c-7e0d06f5d586">
+	<style name="HeaderCell" mode="Opaque" forecolor="#FFFFFF" backcolor="#1F3A5F" hTextAlign="Left" vTextAlign="Middle" fontName="SansSerif" fontSize="10.0" bold="true">
+		<box leftPadding="6" rightPadding="6"/>
+	</style>
+	<style name="RowCell" mode="Transparent" forecolor="#2B2B2B" hTextAlign="Left" vTextAlign="Middle" fontName="SansSerif" fontSize="9.0">
+		<box leftPadding="6" rightPadding="6"/>
+		<conditionalStyle mode="Opaque" backcolor="#F1F5FA">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<query language="sql"><![CDATA[SELECT
+ (SELECT COUNT(*) FROM customer) AS total_customers,
+ (SELECT COUNT(*) FROM bank_account) AS total_accounts,
+ (SELECT COUNT(*) FROM bank_account WHERE status = 'ACTIVE') AS active_accounts,
+ (SELECT COALESCE(SUM(balance), 0) FROM bank_account) AS total_balance,
+ (SELECT COUNT(*) FROM loan) AS total_loans,
+ (SELECT COUNT(*) FROM loan WHERE status = 'PENDING') AS pending_loans,
+ (SELECT COALESCE(SUM(outstanding), 0) FROM loan WHERE status = 'APPROVED') AS loan_outstanding,
+ (SELECT COUNT(*) FROM cheque) AS total_cheques]]></query>
+	<field name="total_customers" class="java.lang.Long"/>
+	<field name="total_accounts" class="java.lang.Long"/>
+	<field name="active_accounts" class="java.lang.Long"/>
+	<field name="total_balance" class="java.math.BigDecimal"/>
+	<field name="total_loans" class="java.lang.Long"/>
+	<field name="pending_loans" class="java.lang.Long"/>
+	<field name="loan_outstanding" class="java.math.BigDecimal"/>
+	<field name="total_cheques" class="java.lang.Long"/>
+	<background splitType="Stretch"/>
+	<title height="85" splitType="Stretch">
+		<element kind="rectangle" uuid="bfd2bc3d-cb4e-4834-9c01-8d76107c9666" x="0" y="0" width="555" height="62" backcolor="#1F3A5F">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="rectangle" uuid="6c6a48fc-3181-4359-a540-5a2c9378d342" x="0" y="62" width="555" height="4" backcolor="#E8B04B">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="2921c6a8-c239-4614-9d86-ab57b04fef8e" x="16" y="8" width="320" height="30" forecolor="#FFFFFF" fontName="SansSerif" fontSize="22.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[SwiftBank]]></text>
+		</element>
+		<element kind="staticText" uuid="aab87ba9-4f06-4339-a19e-da4e422e13ae" x="16" y="36" width="320" height="18" forecolor="#C9D6E8" fontName="SansSerif" fontSize="11.0" vTextAlign="Middle">
+			<text><![CDATA[Bank Summary Report]]></text>
+		</element>
+		<element kind="textField" uuid="04d3cc31-6329-4e71-886c-7bbdff68ecad" x="340" y="12" width="200" height="16" forecolor="#C9D6E8" fontName="SansSerif" fontSize="9.0" pattern="dd MMM yyyy" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="3b7e23fe-a175-4cb7-aa12-5ea50077e02c" x="340" y="30" width="200" height="16" forecolor="#C9D6E8" fontName="SansSerif" fontSize="9.0" pattern="hh:mm a" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</title>
+	<detail>
+		<band height="200" splitType="Stretch">
+			<element kind="staticText" uuid="b019b01b-3f87-4ffe-af0a-bf435db2cba3" x="0" y="6" width="555" height="20" forecolor="#1F3A5F" fontName="SansSerif" fontSize="12.0" bold="true" vTextAlign="Middle">
+				<text><![CDATA[Overview]]></text>
+			</element>
+			<element kind="rectangle" uuid="09d99ece-69b9-48b6-b99a-09b6ec8f94a4" x="0" y="34" width="128" height="70" backcolor="#F1F5FA">
+				<pen lineWidth="0.5" lineColor="#DDE3EA"/>
+			</element>
+			<element kind="rectangle" uuid="b7868764-9615-4658-8636-782570a8b2f3" x="0" y="34" width="128" height="4" backcolor="#E8B04B">
+				<pen lineWidth="0.0"/>
+			</element>
+			<element kind="staticText" uuid="18dc420d-60e0-417e-90bb-5152a3ddbc00" x="0" y="44" width="128" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="9.0" vTextAlign="Middle">
+				<box leftPadding="8"/>
+				<text><![CDATA[Customers]]></text>
+			</element>
+			<element kind="textField" uuid="b671a862-4663-4e28-8787-5511296243b0" x="0" y="64" width="128" height="30" forecolor="#1F3A5F" fontName="SansSerif" fontSize="16.0" textAdjust="ScaleFont" pattern="#,##0" bold="true" vTextAlign="Middle">
+				<box leftPadding="8" rightPadding="4"/>
+				<expression><![CDATA[$F{total_customers}]]></expression>
+			</element>
+			<element kind="rectangle" uuid="1ef6018f-b5f5-4d10-ad1c-62e51d75d03d" x="142" y="34" width="128" height="70" backcolor="#F1F5FA">
+				<pen lineWidth="0.5" lineColor="#DDE3EA"/>
+			</element>
+			<element kind="rectangle" uuid="5da57a51-bb56-4b76-a1d4-07853e68676a" x="142" y="34" width="128" height="4" backcolor="#E8B04B">
+				<pen lineWidth="0.0"/>
+			</element>
+			<element kind="staticText" uuid="1a4ad645-9404-4786-8434-4df689cd1bf1" x="142" y="44" width="128" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="9.0" vTextAlign="Middle">
+				<box leftPadding="8"/>
+				<text><![CDATA[Bank Accounts]]></text>
+			</element>
+			<element kind="textField" uuid="f8e042fa-1a29-4517-9032-81424dec0d42" x="142" y="64" width="128" height="30" forecolor="#1F3A5F" fontName="SansSerif" fontSize="16.0" textAdjust="ScaleFont" pattern="#,##0" bold="true" vTextAlign="Middle">
+				<box leftPadding="8" rightPadding="4"/>
+				<expression><![CDATA[$F{total_accounts}]]></expression>
+			</element>
+			<element kind="rectangle" uuid="bb38a023-b9cc-4b93-b416-ad2df1328e93" x="284" y="34" width="128" height="70" backcolor="#F1F5FA">
+				<pen lineWidth="0.5" lineColor="#DDE3EA"/>
+			</element>
+			<element kind="rectangle" uuid="ab13f9cb-a53b-4e45-ad09-8b519334f4e8" x="284" y="34" width="128" height="4" backcolor="#E8B04B">
+				<pen lineWidth="0.0"/>
+			</element>
+			<element kind="staticText" uuid="d64b2640-a70e-4d75-8b80-ae77e49f41b2" x="284" y="44" width="128" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="9.0" vTextAlign="Middle">
+				<box leftPadding="8"/>
+				<text><![CDATA[Active Accounts]]></text>
+			</element>
+			<element kind="textField" uuid="b02265be-eca4-4d90-855f-cc389f475cb4" x="284" y="64" width="128" height="30" forecolor="#1F3A5F" fontName="SansSerif" fontSize="16.0" textAdjust="ScaleFont" pattern="#,##0" bold="true" vTextAlign="Middle">
+				<box leftPadding="8" rightPadding="4"/>
+				<expression><![CDATA[$F{active_accounts}]]></expression>
+			</element>
+			<element kind="rectangle" uuid="10403bc2-99ec-40ef-9209-a4c33d147b4a" x="426" y="34" width="128" height="70" backcolor="#F1F5FA">
+				<pen lineWidth="0.5" lineColor="#DDE3EA"/>
+			</element>
+			<element kind="rectangle" uuid="d1997014-fd5c-446e-b019-a2db88cb627d" x="426" y="34" width="128" height="4" backcolor="#E8B04B">
+				<pen lineWidth="0.0"/>
+			</element>
+			<element kind="staticText" uuid="0bc74484-0dcb-4559-a968-171cecf02826" x="426" y="44" width="128" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="9.0" vTextAlign="Middle">
+				<box leftPadding="8"/>
+				<text><![CDATA[Total Balance (Rs.)]]></text>
+			</element>
+			<element kind="textField" uuid="1b0b8e5f-0160-4616-8a20-db1effb4818c" x="426" y="64" width="128" height="30" forecolor="#1F3A5F" fontName="SansSerif" fontSize="16.0" textAdjust="ScaleFont" pattern="#,##0.00" bold="true" vTextAlign="Middle">
+				<box leftPadding="8" rightPadding="4"/>
+				<expression><![CDATA[$F{total_balance}]]></expression>
+			</element>
+			<element kind="rectangle" uuid="6bf4de70-a88d-4b66-9ddc-a096e5ab7ae2" x="0" y="116" width="128" height="70" backcolor="#F1F5FA">
+				<pen lineWidth="0.5" lineColor="#DDE3EA"/>
+			</element>
+			<element kind="rectangle" uuid="8c8d813e-9281-4843-9e83-c533765e3d7e" x="0" y="116" width="128" height="4" backcolor="#E8B04B">
+				<pen lineWidth="0.0"/>
+			</element>
+			<element kind="staticText" uuid="64b9f974-2dfb-460f-81e8-398bb21ccccd" x="0" y="126" width="128" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="9.0" vTextAlign="Middle">
+				<box leftPadding="8"/>
+				<text><![CDATA[Total Loans]]></text>
+			</element>
+			<element kind="textField" uuid="9827fee1-a77a-4a74-9ef2-9585f4ddb1f3" x="0" y="146" width="128" height="30" forecolor="#1F3A5F" fontName="SansSerif" fontSize="16.0" textAdjust="ScaleFont" pattern="#,##0" bold="true" vTextAlign="Middle">
+				<box leftPadding="8" rightPadding="4"/>
+				<expression><![CDATA[$F{total_loans}]]></expression>
+			</element>
+			<element kind="rectangle" uuid="cf3d65b0-e403-47b5-9228-a6e46d390699" x="142" y="116" width="128" height="70" backcolor="#F1F5FA">
+				<pen lineWidth="0.5" lineColor="#DDE3EA"/>
+			</element>
+			<element kind="rectangle" uuid="c3dcc452-cc22-4b47-9aa5-6da6b5e90c0f" x="142" y="116" width="128" height="4" backcolor="#E8B04B">
+				<pen lineWidth="0.0"/>
+			</element>
+			<element kind="staticText" uuid="9403c4f0-c545-46db-b03b-c74dc0fa9de6" x="142" y="126" width="128" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="9.0" vTextAlign="Middle">
+				<box leftPadding="8"/>
+				<text><![CDATA[Pending Loans]]></text>
+			</element>
+			<element kind="textField" uuid="7d9a5384-4e39-4912-bcf3-2abddae500ef" x="142" y="146" width="128" height="30" forecolor="#1F3A5F" fontName="SansSerif" fontSize="16.0" textAdjust="ScaleFont" pattern="#,##0" bold="true" vTextAlign="Middle">
+				<box leftPadding="8" rightPadding="4"/>
+				<expression><![CDATA[$F{pending_loans}]]></expression>
+			</element>
+			<element kind="rectangle" uuid="8fc4c09b-a942-40c0-8128-71629b487673" x="284" y="116" width="128" height="70" backcolor="#F1F5FA">
+				<pen lineWidth="0.5" lineColor="#DDE3EA"/>
+			</element>
+			<element kind="rectangle" uuid="69a61645-127e-421b-b460-74900361739b" x="284" y="116" width="128" height="4" backcolor="#E8B04B">
+				<pen lineWidth="0.0"/>
+			</element>
+			<element kind="staticText" uuid="359a0156-191a-4468-bbca-ce57ec058a4e" x="284" y="126" width="128" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="9.0" vTextAlign="Middle">
+				<box leftPadding="8"/>
+				<text><![CDATA[Outstanding (Rs.)]]></text>
+			</element>
+			<element kind="textField" uuid="7384d143-ebc9-4acc-8685-d4dbbb8d5fa3" x="284" y="146" width="128" height="30" forecolor="#1F3A5F" fontName="SansSerif" fontSize="16.0" textAdjust="ScaleFont" pattern="#,##0.00" bold="true" vTextAlign="Middle">
+				<box leftPadding="8" rightPadding="4"/>
+				<expression><![CDATA[$F{loan_outstanding}]]></expression>
+			</element>
+			<element kind="rectangle" uuid="1a5b0e5b-7c6f-41f9-8a73-7efc9f4a4c24" x="426" y="116" width="128" height="70" backcolor="#F1F5FA">
+				<pen lineWidth="0.5" lineColor="#DDE3EA"/>
+			</element>
+			<element kind="rectangle" uuid="7b3861b7-086f-47c6-95e1-3e7510b0debf" x="426" y="116" width="128" height="4" backcolor="#E8B04B">
+				<pen lineWidth="0.0"/>
+			</element>
+			<element kind="staticText" uuid="9046ba8d-0507-425f-88f8-c220d0743944" x="426" y="126" width="128" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="9.0" vTextAlign="Middle">
+				<box leftPadding="8"/>
+				<text><![CDATA[Total Cheques]]></text>
+			</element>
+			<element kind="textField" uuid="833035b3-84e3-4a7f-bd40-401d535f742a" x="426" y="146" width="128" height="30" forecolor="#1F3A5F" fontName="SansSerif" fontSize="16.0" textAdjust="ScaleFont" pattern="#,##0" bold="true" vTextAlign="Middle">
+				<box leftPadding="8" rightPadding="4"/>
+				<expression><![CDATA[$F{total_cheques}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="30" splitType="Stretch">
+		<element kind="line" uuid="797db9a2-7e46-4672-8a98-e85ce72ba472" x="0" y="2" width="555" height="1" forecolor="#1F3A5F">
+			<pen lineWidth="1.0" lineColor="#1F3A5F"/>
+		</element>
+		<element kind="staticText" uuid="6f42f0e6-4bcf-4b76-b426-9d3ec88d9b93" x="0" y="6" width="300" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" vTextAlign="Middle">
+			<text><![CDATA[SwiftBank - Bank Summary (Confidential)]]></text>
+		</element>
+		<element kind="textField" uuid="b8010723-1309-42f0-a281-093733360668" x="395" y="6" width="120" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER} + " of"]]></expression>
+		</element>
+		<element kind="textField" uuid="0243d598-2bba-4819-b709-fa1276925145" x="517" y="6" width="38" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" evaluationTime="Report" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>

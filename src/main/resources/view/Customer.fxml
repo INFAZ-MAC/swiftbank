@@ -174,7 +174,7 @@
                            </children>
                         </VBox>
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnExport" prefHeight="34.0" style="-fx-background-color: white; -fx-border-color: #D5DBE3; -fx-border-radius: 6; -fx-background-radius: 6; -fx-text-fill: #0B2A4A; -fx-font-size: 12px; -fx-cursor: hand;" text="⭳   Export customers">
+                        <Button fx:id="btnExport" onAction="#btnExportOnAction" prefHeight="34.0" style="-fx-background-color: white; -fx-border-color: #D5DBE3; -fx-border-radius: 6; -fx-background-radius: 6; -fx-text-fill: #0B2A4A; -fx-font-size: 12px; -fx-cursor: hand;" text="⭳   Export customers">
                            <padding><Insets left="14.0" right="14.0" /></padding>
                         </Button>
                      </children>

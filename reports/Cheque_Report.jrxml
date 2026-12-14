@@ -1,0 +1,132 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Cheque_Report" language="java" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="30" uuid="0c5b89d2-1465-4ce7-9ead-63c12c553aec">
+	<style name="HeaderCell" mode="Opaque" forecolor="#FFFFFF" backcolor="#1F3A5F" hTextAlign="Left" vTextAlign="Middle" fontName="SansSerif" fontSize="10.0" bold="true">
+		<box leftPadding="6" rightPadding="6"/>
+	</style>
+	<style name="RowCell" mode="Transparent" forecolor="#2B2B2B" hTextAlign="Left" vTextAlign="Middle" fontName="SansSerif" fontSize="9.0">
+		<box leftPadding="6" rightPadding="6"/>
+		<conditionalStyle mode="Opaque" backcolor="#F1F5FA">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<query language="sql"><![CDATA[SELECT c.cheque_id, c.cheque_no, a.account_no, c.payee, c.amount, c.status, c.issue_date
+FROM cheque c
+LEFT JOIN bank_account a ON c.account_id = a.account_id
+ORDER BY c.cheque_id]]></query>
+	<field name="cheque_id" class="java.lang.Integer"/>
+	<field name="cheque_no" class="java.lang.String"/>
+	<field name="account_no" class="java.lang.String"/>
+	<field name="payee" class="java.lang.String"/>
+	<field name="amount" class="java.math.BigDecimal"/>
+	<field name="status" class="java.lang.String"/>
+	<field name="issue_date" class="java.util.Date"/>
+	<variable name="TotalCount" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{cheque_id}]]></expression>
+	</variable>
+	<variable name="TotalAmount" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{amount}]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="85" splitType="Stretch">
+		<element kind="rectangle" uuid="a8223d65-e062-4a32-8cda-fc8b8de57188" x="0" y="0" width="555" height="62" backcolor="#1F3A5F">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="rectangle" uuid="337b7b0f-0c14-4e1f-89af-51c8ab46729f" x="0" y="62" width="555" height="4" backcolor="#E8B04B">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="0be7b920-5cee-410d-981f-f71bcdd04485" x="16" y="8" width="320" height="30" forecolor="#FFFFFF" fontName="SansSerif" fontSize="22.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[SwiftBank]]></text>
+		</element>
+		<element kind="staticText" uuid="db511f35-844e-465d-9ba3-87636a5669b9" x="16" y="36" width="320" height="18" forecolor="#C9D6E8" fontName="SansSerif" fontSize="11.0" vTextAlign="Middle">
+			<text><![CDATA[Cheque Report]]></text>
+		</element>
+		<element kind="textField" uuid="1af561d3-bab8-441a-9941-45350c6d2a3b" x="340" y="12" width="200" height="16" forecolor="#C9D6E8" fontName="SansSerif" fontSize="9.0" pattern="dd MMM yyyy" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="b19390a6-6b92-4515-a5ce-1a1280bd3512" x="340" y="30" width="200" height="16" forecolor="#C9D6E8" fontName="SansSerif" fontSize="9.0" pattern="hh:mm a" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</title>
+	<columnHeader height="30" splitType="Stretch">
+		<element kind="staticText" uuid="6c0ca48b-bf81-4831-bee3-e57d466a08a4" x="0" y="2" width="40" height="26" hTextAlign="Left" style="HeaderCell">
+			<text><![CDATA[ID]]></text>
+		</element>
+		<element kind="staticText" uuid="f26a7a6e-b890-490e-900d-d08cced95a03" x="40" y="2" width="85" height="26" hTextAlign="Left" style="HeaderCell">
+			<text><![CDATA[Cheque No]]></text>
+		</element>
+		<element kind="staticText" uuid="883cca5d-2574-4d8a-ac7a-1234bb1ef781" x="125" y="2" width="85" height="26" hTextAlign="Left" style="HeaderCell">
+			<text><![CDATA[Account No]]></text>
+		</element>
+		<element kind="staticText" uuid="e880b0f4-99c6-463d-a111-02a3b380e08a" x="210" y="2" width="120" height="26" hTextAlign="Left" style="HeaderCell">
+			<text><![CDATA[Payee]]></text>
+		</element>
+		<element kind="staticText" uuid="b9326497-aa82-40ce-ac3a-dcb71274c003" x="330" y="2" width="80" height="26" hTextAlign="Right" style="HeaderCell">
+			<text><![CDATA[Amount (Rs.)]]></text>
+		</element>
+		<element kind="staticText" uuid="672c1a31-d701-46ab-a7fd-f9ec143b5773" x="410" y="2" width="65" height="26" hTextAlign="Left" style="HeaderCell">
+			<text><![CDATA[Status]]></text>
+		</element>
+		<element kind="staticText" uuid="fb878af8-f7a2-4d1a-b9ea-f92ff3522b4c" x="475" y="2" width="80" height="26" hTextAlign="Left" style="HeaderCell">
+			<text><![CDATA[Issued]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<element kind="textField" uuid="05b5e523-f307-46ff-9e5f-62d9a6982bc4" x="0" y="0" width="40" height="24" hTextAlign="Left" style="RowCell">
+				<expression><![CDATA[$F{cheque_id}]]></expression>
+			</element>
+			<element kind="textField" uuid="4f962b17-d059-4bc9-bc08-4e86b84e15b1" x="40" y="0" width="85" height="24" textAdjust="ScaleFont" hTextAlign="Left" style="RowCell">
+				<expression><![CDATA[$F{cheque_no}]]></expression>
+			</element>
+			<element kind="textField" uuid="e0d7b50e-2cd6-405a-b3bf-6a7f7ace29fa" x="125" y="0" width="85" height="24" textAdjust="ScaleFont" hTextAlign="Left" style="RowCell">
+				<expression><![CDATA[$F{account_no}]]></expression>
+			</element>
+			<element kind="textField" uuid="ad813fe8-43c1-4b53-9abf-08ce429c0a87" x="210" y="0" width="120" height="24" textAdjust="ScaleFont" hTextAlign="Left" style="RowCell">
+				<expression><![CDATA[$F{payee}]]></expression>
+			</element>
+			<element kind="textField" uuid="56cf4bd4-d549-45f4-9e9d-0e6ff8a6885d" x="330" y="0" width="80" height="24" pattern="#,##0.00" hTextAlign="Right" style="RowCell">
+				<expression><![CDATA[$F{amount}]]></expression>
+			</element>
+			<element kind="textField" uuid="5a785592-34f7-4eec-a2ff-65f8a2c05210" x="410" y="0" width="65" height="24" textAdjust="ScaleFont" hTextAlign="Left" style="RowCell">
+				<expression><![CDATA[$F{status}]]></expression>
+			</element>
+			<element kind="textField" uuid="b3540a54-d191-40e4-972b-109cbbd7a0ce" x="475" y="0" width="80" height="24" pattern="dd MMM yyyy" hTextAlign="Left" style="RowCell">
+				<expression><![CDATA[$F{issue_date}]]></expression>
+			</element>
+			<element kind="line" uuid="73dab28b-697a-47dd-9e23-f67e9590fee8" x="0" y="23" width="555" height="1" forecolor="#DDE3EA">
+				<pen lineWidth="0.5" lineColor="#DDE3EA"/>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="30" splitType="Stretch">
+		<element kind="line" uuid="81a7de52-3edd-47ac-b4b5-43335d454eaa" x="0" y="2" width="555" height="1" forecolor="#1F3A5F">
+			<pen lineWidth="1.0" lineColor="#1F3A5F"/>
+		</element>
+		<element kind="staticText" uuid="f88e753e-c909-438b-afbb-0422dbe7834c" x="0" y="6" width="300" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" vTextAlign="Middle">
+			<text><![CDATA[SwiftBank - Cheque Report (Confidential)]]></text>
+		</element>
+		<element kind="textField" uuid="31692421-b793-4a41-aeb6-00fd17a28ff5" x="395" y="6" width="120" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER} + " of"]]></expression>
+		</element>
+		<element kind="textField" uuid="433b3e2b-34ac-4b61-a1cc-c42534e892cd" x="517" y="6" width="38" height="18" forecolor="#6B7280" fontName="SansSerif" fontSize="8.0" evaluationTime="Report" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="45" splitType="Stretch">
+		<element kind="rectangle" uuid="3f356124-06b9-4482-a277-81dfe5ab3972" x="0" y="12" width="555" height="28" backcolor="#F1F5FA">
+			<pen lineWidth="0.5" lineColor="#1F3A5F"/>
+		</element>
+		<element kind="textField" uuid="7692fdad-9022-4f32-844e-a24461afd418" x="0" y="12" width="277" height="28" forecolor="#1F3A5F" fontName="SansSerif" fontSize="10.0" textAdjust="ScaleFont" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Total Cheques: " + $V{TotalCount}]]></expression>
+		</element>
+		<element kind="textField" uuid="cf92be8c-26cc-4074-b6f5-d420329fecc8" x="277" y="12" width="277" height="28" forecolor="#1F3A5F" fontName="SansSerif" fontSize="10.0" textAdjust="ScaleFont" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Total Amount: " + new java.text.DecimalFormat("#,##0.00").format($V{TotalAmount})]]></expression>
+		</element>
+	</summary>
+	<noData height="40">
+		<element kind="staticText" uuid="d94f7e79-cc68-4698-8683-5c37696c8f79" x="0" y="10" width="555" height="24" forecolor="#6B7280" fontName="SansSerif" fontSize="11.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[No cheques found.]]></text>
+		</element>
+	</noData>
+</jasperReport>
+
